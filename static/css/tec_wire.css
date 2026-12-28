@@ -1,0 +1,613 @@
+/* ============================================================================
+   TEC-WIRE — The Excellence Collection
+   Gestión de instalaciones y reparaciones de cableado
+   Paleta corporativa:
+     #D7C3A5 (Arena), #C89B87 (Terracota), #F5F3EF (Marfil),
+     #292929 (Carbón), #777777 (Gris corporativo)
+   Compatible con Modo Claro y Modo Oscuro ([data-theme="dark"]).
+   ============================================================================ */
+
+:root {
+    --wire-sand: #D7C3A5;
+    --wire-sand-soft: rgba(215, 195, 165, 0.25);
+    --wire-clay: #C89B87;
+    --wire-clay-dark: #AE7E69;
+    --wire-clay-soft: rgba(200, 155, 135, 0.16);
+    --wire-ivory: #F5F3EF;
+    --wire-surface: #FFFFFF;
+    --wire-surface-alt: #FAF8F5;
+    --wire-charcoal: #292929;
+    --wire-muted: #777777;
+    --wire-border: #E5DAC9;
+    --wire-shadow: 0 4px 18px rgba(41, 41, 41, 0.05);
+}
+
+[data-theme="dark"] {
+    --wire-ivory: #121212;
+    --wire-surface: #1D1B1A;
+    --wire-surface-alt: #252220;
+    --wire-charcoal: #F5F3EF;
+    --wire-muted: #B6ACA1;
+    --wire-border: rgba(215, 195, 165, 0.22);
+    --wire-sand-soft: rgba(215, 195, 165, 0.12);
+    --wire-clay-soft: rgba(200, 155, 135, 0.2);
+    --wire-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Wrapper y superficie */
+.wire-app-wrapper {
+    background-color: var(--wire-ivory);
+    color: var(--wire-charcoal);
+    min-height: calc(100vh - 118px);
+    padding: 22px 24px 40px 24px;
+    border-radius: 14px;
+}
+
+/* Sidebar corporativo TEC-WIRE */
+.sidebar-wire {
+    background: var(--wire-surface) !important;
+    border-right: 1.5px solid var(--wire-border) !important;
+    width: 262px;
+    min-width: 262px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-wire-header {
+    padding: 18px 18px 16px 18px;
+    border-bottom: 1.5px solid var(--wire-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sidebar-wire-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-wire-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--wire-clay) 0%, var(--wire-clay-dark) 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(200, 155, 135, 0.35);
+    flex-shrink: 0;
+}
+
+.sidebar-wire-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--wire-charcoal);
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+    display: block;
+}
+
+.sidebar-wire-subtitle {
+    font-size: 0.7rem;
+    color: var(--wire-muted);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 2px;
+    display: block;
+}
+
+.sidebar-wire-nav {
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.wire-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--wire-muted);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    border-left: 3px solid transparent;
+}
+
+.wire-nav-item i {
+    width: 19px;
+    text-align: center;
+    font-size: 0.98rem;
+    color: var(--wire-clay);
+}
+
+.wire-nav-item:hover {
+    background: var(--wire-sand-soft);
+    color: var(--wire-charcoal);
+}
+
+.wire-nav-item.active {
+    background: var(--wire-clay);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(200, 155, 135, 0.32);
+    border-left-color: var(--wire-charcoal);
+}
+
+.wire-nav-item.active i {
+    color: #FFFFFF !important;
+}
+
+.sidebar-wire-footer {
+    padding: 12px;
+    border-top: 1px solid var(--wire-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Cards & Grids */
+.wire-header-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: var(--wire-surface);
+    border: 1px solid var(--wire-border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--wire-shadow);
+}
+
+.wire-header-banner h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--wire-charcoal);
+    font-weight: 800;
+}
+
+.wire-header-banner p {
+    margin: 2px 0 0 0;
+    font-size: 0.84rem;
+    color: var(--wire-muted);
+}
+
+.wire-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.wire-kpi-card {
+    background: var(--wire-surface);
+    border: 1px solid var(--wire-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--wire-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.wire-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--wire-clay);
+}
+
+.wire-kpi-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--wire-muted);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.wire-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--wire-charcoal);
+    line-height: 1;
+}
+
+.wire-kpi-sub {
+    font-size: 0.72rem;
+    color: var(--wire-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+.wire-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--wire-clay-soft);
+    color: var(--wire-clay-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.wire-card {
+    background: var(--wire-surface);
+    border: 1px solid var(--wire-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--wire-shadow);
+    margin-bottom: 18px;
+}
+
+.wire-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--wire-border);
+}
+
+.wire-card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--wire-charcoal);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wire-card-title i {
+    color: var(--wire-clay);
+}
+
+.wire-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.wire-chart-box {
+    height: 245px;
+    position: relative;
+}
+
+/* Botones corporativos TEC-WIRE */
+.btn-wire-primary {
+    background: var(--wire-clay);
+    color: #FFFFFF !important;
+    border: 1px solid var(--wire-clay);
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.16s ease;
+    text-decoration: none;
+}
+
+.btn-wire-primary:hover {
+    background: var(--wire-clay-dark);
+    border-color: var(--wire-clay-dark);
+}
+
+.btn-wire-dark {
+    background: #292929;
+    color: #F5F3EF !important;
+    border: 1px solid #292929;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+}
+
+.btn-wire-dark:hover {
+    background: #3d3d3d;
+}
+
+.btn-wire-outline {
+    background: transparent;
+    color: var(--wire-charcoal);
+    border: 1px solid var(--wire-border);
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.btn-wire-outline:hover {
+    border-color: var(--wire-clay);
+    background: var(--wire-sand-soft);
+}
+
+/* Formularios y chips */
+.wire-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.wire-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wire-form-group.full {
+    grid-column: 1 / -1;
+}
+
+.wire-form-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--wire-charcoal);
+}
+
+.wire-input, .wire-select, .wire-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--wire-border);
+    background: var(--wire-surface-alt);
+    color: var(--wire-charcoal);
+    font-size: 0.87rem;
+    font-family: inherit;
+    transition: border-color 0.16s ease;
+}
+
+.wire-input:focus, .wire-select:focus, .wire-textarea:focus {
+    outline: none;
+    border-color: var(--wire-clay);
+    box-shadow: 0 0 0 3px var(--wire-clay-soft);
+}
+
+.wire-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+}
+
+.wire-checkbox-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--wire-border);
+    background: var(--wire-surface-alt);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--wire-charcoal);
+    cursor: pointer;
+}
+
+.wire-checkbox-chip:hover {
+    border-color: var(--wire-clay);
+}
+
+/* Tablas */
+.wire-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--wire-border);
+    border-radius: 12px;
+    background: var(--wire-surface);
+}
+
+.wire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.wire-table th {
+    background: var(--wire-surface-alt);
+    color: var(--wire-muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--wire-border);
+    white-space: nowrap;
+}
+
+.wire-table td {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--wire-border);
+    color: var(--wire-charcoal);
+    vertical-align: middle;
+}
+
+.wire-table tbody tr:hover td {
+    background: var(--wire-sand-soft);
+}
+
+/* Badges de estado, prioridad y SLA */
+.wire-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wb-neutral { background: var(--wire-sand-soft); color: var(--wire-charcoal); }
+.wb-clay { background: var(--wire-clay-soft); color: var(--wire-clay-dark); }
+.wb-success { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+.wb-warning { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+.wb-danger { background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
+.wb-info { background: rgba(37, 99, 235, 0.13); color: #1d4ed8; }
+
+[data-theme="dark"] .wb-success { color: #86efac; }
+[data-theme="dark"] .wb-warning { color: #fcd34d; }
+[data-theme="dark"] .wb-danger { color: #fca5a5; }
+[data-theme="dark"] .wb-info { color: #93c5fd; }
+[data-theme="dark"] .wb-clay { color: #e2b8a5; }
+
+/* Expediente y Timeline */
+.wire-detail-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+}
+
+.wire-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 2px solid var(--wire-sand);
+    padding-left: 14px;
+    margin-left: 6px;
+}
+
+.wire-timeline-item {
+    position: relative;
+    background: var(--wire-surface-alt);
+    border: 1px solid var(--wire-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+}
+
+.wire-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--wire-clay);
+    border: 2px solid var(--wire-surface);
+}
+
+.wire-evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+}
+
+.wire-evidence-card {
+    border: 1px solid var(--wire-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--wire-surface-alt);
+    display: flex;
+    flex-direction: column;
+}
+
+.wire-evidence-thumb {
+    height: 118px;
+    background: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.wire-evidence-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wire-evidence-meta {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+}
+
+.wire-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+}
+
+.wire-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px 0 4px;
+    font-size: 0.82rem;
+    color: var(--wire-muted);
+}
+
+/* Modal reutilizable TEC-WIRE */
+.wire-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 17, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 11000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.wire-modal-backdrop.open {
+    display: flex;
+}
+
+.wire-modal {
+    background: var(--wire-surface);
+    border: 1.5px solid var(--wire-sand);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+/* Responsive (Tablets & Móviles) */
+@media (max-width: 1024px) {
+    .wire-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .wire-app-wrapper {
+        padding: 12px;
+    }
+    .wire-charts-grid {
+        grid-template-columns: 1fr;
+    }
+}

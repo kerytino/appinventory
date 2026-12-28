@@ -47,6 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
             radiosTab.style.display = hasRadiosAccess ? 'inline-flex' : 'none';
         }
 
+        // Visibilidad de la pestaña TEC-WIRE en el header superior
+        const wireTab = document.getElementById('app-tab-wire');
+        if (wireTab) {
+            const hasWireAccess = isAdmin || perms.includes('tec-wire') || perms.some(p => typeof p === 'string' && p.startsWith('tec-wire:'));
+            wireTab.style.display = hasWireAccess ? 'inline-flex' : 'none';
+        }
+
         // Ocultar/mostrar ítems del sidebar de inventario por data-module
         document.querySelectorAll('#sidebar [data-module]').forEach(el => {
             const mod = el.getAttribute('data-module');
@@ -58,9 +65,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Redirigir a /radios si no tiene permisos de inventario y está en una ruta de inventario
-        if (!hasInventoryAccess && window.location.pathname !== '/radios' && window.location.pathname !== '/tec-radios') {
-            window.location.href = '/radios';
+        // Redirigir si no tiene permisos de inventario y está en una ruta de inventario
+        const isRadiosRoute = window.location.pathname === '/radios' || window.location.pathname === '/tec-radios';
+        const isWireRoute = window.location.pathname.startsWith('/wire');
+        if (!hasInventoryAccess && !isRadiosRoute && !isWireRoute) {
+            if (perms.includes('tec-radios') || perms.includes('radios')) {
+                window.location.href = '/radios';
+            } else if (perms.includes('tec-wire') || perms.some(p => typeof p === 'string' && p.startsWith('tec-wire:'))) {
+                window.location.href = '/wire/dashboard';
+            }
         }
     };
 

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEC-WIRE | Portal de Proveedores — The Excellence Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tec_wire.css') }}?v=1.0.0">
+    <style>
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--wire-ivory); color: var(--wire-charcoal); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .portal-login-card { width: 100%; max-width: 430px; background: var(--wire-surface); border: 1.5px solid var(--wire-sand); border-radius: 16px; overflow: hidden; box-shadow: 0 18px 40px rgba(41, 41, 41, 0.12); }
+        .portal-login-head { background: #292929; color: #F5F3EF; padding: 26px 28px; border-bottom: 4px solid #C89B87; text-align: center; }
+        .portal-login-head img { height: 42px; margin-bottom: 10px; object-fit: contain; }
+        .portal-login-body { padding: 26px 28px; }
+    </style>
+</head>
+<body>
+    <div class="portal-login-card">
+        <div class="portal-login-head">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="The Excellence Collection">
+            <div style="font-size:0.72rem; letter-spacing:1.6px; color:#D7C3A5; font-weight:700; text-transform:uppercase;">THE EXCELLENCE COLLECTION</div>
+            <h1 style="margin:6px 0 4px 0; font-size:1.35rem; color:#FFFFFF;"><i class="fa-solid fa-network-wired" style="color:#C89B87;"></i> TEC-WIRE</h1>
+            <div style="font-size:0.82rem; color:#D7C3A5;">Portal Independiente de Proveedores</div>
+        </div>
+        <div class="portal-login-body">
+            <p style="font-size:0.84rem; color:var(--wire-muted); margin-top:0; margin-bottom:18px; text-align:center;">
+                Acceso exclusivo para empresas proveedoras de instalación y reparación de cableado.
+            </p>
+            <form id="portal-login-form" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="wire-form-group">
+                    <label for="pl-user">Usuario o Correo de Proveedor</label>
+                    <input type="text" id="pl-user" class="wire-input" required placeholder="usuario o correo@empresa.com" autocomplete="username">
+                </div>
+                <div class="wire-form-group">
+                    <label for="pl-pass">Contraseña</label>
+                    <input type="password" id="pl-pass" class="wire-input" required placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <div id="pl-error" style="display:none; padding:10px 12px; border-radius:8px; background:rgba(239,68,68,0.12); color:#b91c1c; font-size:0.82rem; font-weight:600;"></div>
+                <button type="submit" class="btn-wire-primary" style="width:100%; justify-content:center; padding:11px; font-size:0.92rem;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Ingresar al Portal TEC-WIRE
+                </button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById("portal-login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("pl-error");
+            errEl.style.display = "none";
+            try {
+                const res = await fetch("/wire/portal/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: document.getElementById("pl-user").value.trim(),
+                        password: document.getElementById("pl-pass").value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    errEl.textContent = data.error || "Error al iniciar sesión.";
+                    errEl.style.display = "block";
+                    return;
+                }
+                window.location.href = "/wire/portal/dashboard";
+            } catch (err) {
+                errEl.textContent = "No se pudo conectar con el servidor.";
+                errEl.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

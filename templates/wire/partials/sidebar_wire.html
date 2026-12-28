@@ -1,0 +1,72 @@
+<nav class="sidebar sidebar-wire" id="sidebar">
+    <div class="sidebar-wire-header">
+        <div class="sidebar-wire-brand">
+            <div class="sidebar-wire-icon">
+                <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div>
+                <span class="sidebar-wire-title">TEC-WIRE</span>
+                <span class="sidebar-wire-subtitle">Gestión de instalaciones y reparaciones de cableado</span>
+            </div>
+        </div>
+        <button class="btn-sidebar-close" id="btn-sidebar-close" type="button" title="Cerrar Menú">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-wire-nav">
+        <a href="/wire/dashboard" class="wire-nav-item {% if wire_section == 'dashboard' %}active{% endif %}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="/wire/installations" class="wire-nav-item {% if wire_section == 'installations' %}active{% endif %}">
+            <i class="fa-solid fa-ethernet"></i>
+            <span>Nuevas instalaciones</span>
+        </a>
+        <a href="/wire/repairs" class="wire-nav-item {% if wire_section == 'repairs' %}active{% endif %}">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Reparaciones</span>
+        </a>
+        <a href="/wire/orders" class="wire-nav-item {% if wire_section in ['orders', 'order_detail'] %}active{% endif %}">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Órdenes de trabajo</span>
+        </a>
+        {% if wire_is_telecom %}
+        <a href="/wire/providers" class="wire-nav-item {% if wire_section == 'providers' %}active{% endif %}">
+            <i class="fa-solid fa-people-carry-box"></i>
+            <span>Proveedores</span>
+        </a>
+        {% endif %}
+        <a href="/wire/properties" class="wire-nav-item {% if wire_section == 'properties' %}active{% endif %}">
+            <i class="fa-solid fa-hotel"></i>
+            <span>Propiedades</span>
+        </a>
+        <a href="/wire/departments" class="wire-nav-item {% if wire_section == 'departments' %}active{% endif %}">
+            <i class="fa-solid fa-sitemap"></i>
+            <span>Departamentos</span>
+        </a>
+        <a href="/wire/reports" class="wire-nav-item {% if wire_section == 'reports' %}active{% endif %}">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Reportes y estadísticas</span>
+        </a>
+        {% if wire_is_telecom %}
+        <a href="/wire/settings" class="wire-nav-item {% if wire_section == 'settings' %}active{% endif %}">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Configuración</span>
+        </a>
+        <a href="/wire/audit" class="wire-nav-item {% if wire_section == 'audit' %}active{% endif %}">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Auditoría</span>
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="sidebar-wire-footer">
+        <a href="/wire/portal/login" target="_blank" rel="noopener" class="btn-wire-outline" style="justify-content:center; width:100%; font-size:0.8rem;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Portal de Proveedores
+        </a>
+        <div style="font-size:0.7rem; color:var(--wire-muted); text-align:center;">
+            THE EXCELLENCE COLLECTION • TEC-WIRE
+        </div>
+    </div>
+</nav>

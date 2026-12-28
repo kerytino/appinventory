@@ -3,6 +3,8 @@ Flask-SQLAlchemy
 APScheduler
 python-dotenv
 reportlab
+Pillow
+openpyxl
+tzdata
 pyOpenSSL
 cryptography
-

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ wire_page_title }} | TEC-WIRE — The Excellence Collection{% endblock %}
+{% block page_title %}TEC-WIRE — {{ wire_page_title }}{% endblock %}
+
+{% block content %}
+<script>
+    window.WIRE_CONTEXT = {
+        section: {{ wire_section | tojson }},
+        orderId: {{ wire_order_id | tojson }},
+        role: {{ wire_role | tojson }},
+        isTelecom: {{ 'true' if wire_is_telecom else 'false' }},
+        accessDenied: {{ 'true' if wire_access_denied else 'false' }},
+        username: {{ (current_user.username if current_user else '') | tojson }}
+    };
+</script>
+
+<div class="wire-app-wrapper" id="wire-app-wrapper">
+    {% if wire_access_denied %}
+    <div class="wire-card" style="max-width:560px; margin:40px auto; text-align:center; padding:36px;">
+        <div style="font-size:2.6rem; color:var(--wire-clay); margin-bottom:12px;">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2 style="margin-bottom:8px;">Acceso Restringido — TEC-WIRE</h2>
+        <p style="color:var(--wire-muted); margin-bottom:20px;">
+            Tu cuenta no tiene permisos asignados para acceder al módulo <strong>TEC-WIRE</strong>.
+            Solicita autorización al departamento de Telecomunicaciones.
+        </p>
+        <a href="/dashboard" class="btn-wire-primary"><i class="fa-solid fa-arrow-left"></i> Volver a TEC-INVENTORY</a>
+    </div>
+    {% else %}
+    <!-- Barra contextual de notificaciones TEC-WIRE -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div style="font-size:0.78rem; color:var(--wire-muted); font-weight:600; display:flex; align-items:center; gap:8px;">
+            <span class="wire-badge wb-clay"><i class="fa-solid fa-network-wired"></i> TEC-WIRE</span>
+            <span>Gestión de instalaciones y reparaciones de cableado</span>
+            <span class="wire-badge wb-neutral">Perfil: {{ wire_role | upper }}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn-wire-outline" id="wire-btn-notifs" style="position:relative;">
+                <i class="fa-regular fa-bell"></i> Notificaciones
+                <span id="wire-notif-badge" class="wire-badge wb-danger" style="display:none; padding:1px 6px; font-size:0.7rem;">0</span>
+            </button>
+            <a href="/wire/installations" class="btn-wire-primary" style="font-size:0.8rem; padding:7px 12px;">
+                <i class="fa-solid fa-plus"></i> Instalación
+            </a>
+            <a href="/wire/repairs" class="btn-wire-dark" style="font-size:0.8rem; padding:7px 12px;">
+                <i class="fa-solid fa-wrench"></i> Reparación
+            </a>
+        </div>
+    </div>
+
+    <!-- Contenedor dinámico principal -->
+    <div id="wire-main-root">
+        <div class="wire-card" style="text-align:center; padding:42px; color:var(--wire-muted);">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size:1.8rem; color:var(--wire-clay);"></i>
+            <p style="margin-top:10px;">Cargando módulo TEC-WIRE...</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal corporativo reutilizable TEC-WIRE -->
+<div class="wire-modal-backdrop" id="wire-modal-backdrop">
+    <div class="wire-modal" id="wire-modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--wire-border); padding-bottom:12px; margin-bottom:16px;">
+            <h3 id="wire-modal-title" style="margin:0; font-size:1.05rem;">Modal</h3>
+            <button type="button" class="btn-wire-outline" id="wire-modal-close" style="padding:4px 10px;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="wire-modal-body"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if not wire_access_denied %}
+<script src="{{ url_for('static', filename='js/tec_wire.js') }}?v=1.0.0"></script>
+{% endif %}
+{% endblock %}

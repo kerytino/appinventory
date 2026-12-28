@@ -30,7 +30,7 @@ app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 # Usamos una ruta absoluta para asegurar que sqlite se cree en la carpeta correcta
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'inventory.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URI') or ('sqlite:///' + os.path.join(basedir, 'inventory.db'))
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
@@ -351,7 +351,7 @@ class User(db.Model):
         raw_role = (self.role or '').strip().lower()
         ALL_PERMS = [
             'dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:aprobar', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir',
-            'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'configuracion'
+            'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'tec-wire', 'configuracion'
         ]
         if raw_role == 'admin':
             return ALL_PERMS
@@ -364,7 +364,7 @@ class User(db.Model):
             pass
         # Defaults si no tiene permissions explícito
         if raw_role in ['tecnico', 'técnico']:
-            return ['dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios']
+            return ['dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'tec-wire']
         # Viewer default
         return ['dashboard', 'inventario', 'pedidos', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'pendientes', 'radios', 'tec-radios']
 
@@ -1865,9 +1865,11 @@ def check_user_inventory_permission(module_name=None):
     inventory_modules = ['dashboard', 'inventario', 'pedidos', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'configuracion']
     has_any_inventory = any(p in perms for p in inventory_modules)
     
-    # Si el usuario solo tiene acceso a radios y NO a inventario, redirigir a TEC-RADIOS
+    # Si el usuario solo tiene acceso a radios o wire y NO a inventario, redirigir al módulo autorizado
     if not has_any_inventory and ('tec-radios' in perms or 'radios' in perms):
         return redirect(url_for('radios_view'))
+    if not has_any_inventory and 'tec-wire' in perms:
+        return redirect('/wire/dashboard')
         
     if module_name and module_name not in perms and not has_any_inventory:
         return redirect(url_for('radios_view'))
@@ -8645,6 +8647,11 @@ def restore_radios_backup():
 
 
 
+# --- INTEGRACIÓN NATIVA DEL MÓDULO TEC-WIRE ---
+from wire import register_wire_module, register_wire_scheduler_jobs
+register_wire_module(app, db, User, Hotel, load_email_settings, send_email_alert)
+
+
 if __name__ == '__main__':
     # Habilitar debug solo si la variable FLASK_DEBUG es "True"
     debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
@@ -8662,6 +8669,7 @@ if __name__ == '__main__':
         name='Alerta Automática de Inactividad',
         replace_existing=True
     )
+    register_wire_scheduler_jobs(scheduler)
     scheduler.start()
     print(f"[SCHEDULER] Scheduler iniciado - revision cada {alert_interval_hours} hora(s).")
     

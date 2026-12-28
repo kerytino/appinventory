@@ -25,3 +25,7 @@ __pycache__/
 
 # Scripts de prueba y archivos temporales
 scratch/
+
+# Respaldos y evidencias privadas TEC-WIRE
+backups/
+wire_uploads/

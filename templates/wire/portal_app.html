@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEC-WIRE | Portal de Proveedores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tec_wire.css') }}?v=1.0.0">
+    <style>
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--wire-ivory); color: var(--wire-charcoal); min-height: 100vh; }
+        .portal-topbar { background: #292929; color: #F5F3EF; padding: 12px 24px; border-bottom: 3px solid #C89B87; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 1000; }
+        .portal-main { max-width: 1320px; margin: 0 auto; padding: 22px 20px 44px 20px; }
+    </style>
+</head>
+<body>
+    <script>
+        window.WIRE_PORTAL_CTX = {
+            section: {{ portal_section | tojson }},
+            orderId: {{ portal_order_id | tojson }},
+            userName: {{ vendor_user.full_name | tojson }},
+            providerName: {{ vendor_user.provider.name | tojson }}
+        };
+    </script>
+    <header class="portal-topbar">
+        <div style="display:flex; align-items:center; gap:14px;">
+            <a href="/wire/portal/dashboard" style="display:flex; align-items:center; gap:10px; color:#F5F3EF; text-decoration:none;">
+                <div class="sidebar-wire-icon" style="width:36px; height:36px; font-size:1rem;"><i class="fa-solid fa-network-wired"></i></div>
+                <div>
+                    <div style="font-weight:800; font-size:0.98rem; letter-spacing:0.5px;">TEC-WIRE • PORTAL PROVEEDORES</div>
+                    <div style="font-size:0.72rem; color:#D7C3A5;">THE EXCELLENCE COLLECTION — {{ vendor_user.provider.name }}</div>
+                </div>
+            </a>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <select id="portal-theme-sel" class="wire-select" style="width:auto; padding:5px 10px; font-size:0.78rem;">
+                <option value="light">☀️ Claro</option>
+                <option value="dark">🌙 Oscuro</option>
+            </select>
+            <button type="button" class="btn-wire-outline" id="portal-btn-notifs" style="color:#F5F3EF; border-color:rgba(215,195,165,0.4);">
+                <i class="fa-regular fa-bell"></i> <span id="portal-notif-badge" class="wire-badge wb-danger" style="display:none; padding:1px 6px;">0</span>
+            </button>
+            <span style="font-size:0.82rem; color:#D7C3A5;"><i class="fa-solid fa-user-helmet-safety"></i> {{ vendor_user.full_name }}</span>
+            <button type="button" class="btn-wire-primary" id="portal-btn-logout" style="padding:6px 12px; font-size:0.8rem;">
+                <i class="fa-solid fa-right-from-bracket"></i> Salir
+            </button>
+        </div>
+    </header>
+
+    <main class="portal-main" id="portal-root">
+        <div class="wire-card" style="text-align:center; padding:42px; color:var(--wire-muted);">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size:1.8rem; color:var(--wire-clay);"></i>
+            <p style="margin-top:10px;">Cargando Portal de Proveedores TEC-WIRE...</p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/tec_wire_portal.js') }}?v=1.0.0"></script>
+</body>
+</html>
