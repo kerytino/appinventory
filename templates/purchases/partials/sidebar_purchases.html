@@ -1,0 +1,55 @@
+<nav class="sidebar sidebar-purchases" id="sidebar">
+    <div class="sidebar-tp-header">
+        <div class="sidebar-tp-brand">
+            <div class="sidebar-tp-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <div>
+                <span class="sidebar-tp-title">TEC-PURCHASES</span>
+                <span class="sidebar-tp-subtitle">Solicitudes y Compras Mensuales</span>
+            </div>
+        </div>
+        <button class="btn-sidebar-close" id="btn-sidebar-close" type="button" title="Cerrar Menú">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-tp-nav">
+        <a href="/purchases/monthly" class="tp-nav-item {% if tp_section == 'monthly' %}active{% endif %}">
+            <i class="fa-solid fa-table-cells"></i>
+            <span>Pedidos por mes</span>
+        </a>
+        <a href="/purchases/dashboard" class="tp-nav-item {% if tp_section == 'dashboard' %}active{% endif %}">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="/purchases/approvals" class="tp-nav-item {% if tp_section == 'approvals' %}active{% endif %}">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Aprobaciones</span>
+        </a>
+        <a href="/purchases/receptions" class="tp-nav-item {% if tp_section == 'receptions' %}active{% endif %}">
+            <i class="fa-solid fa-boxes-packing"></i>
+            <span>Recepciones</span>
+        </a>
+        <a href="/purchases/history" class="tp-nav-item {% if tp_section == 'history' %}active{% endif %}">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Historial</span>
+        </a>
+        {% if tp_is_admin %}
+        <a href="/purchases/settings" class="tp-nav-item {% if tp_section == 'settings' %}active{% endif %}">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Configuración</span>
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="sidebar-tp-footer">
+        <div class="tp-sidebar-phase-pill" id="tp-sidebar-phase-pill">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Zona: America/Santo_Domingo</span>
+        </div>
+        <div style="font-size:0.7rem; color:var(--tp-muted); text-align:center; margin-top:6px;">
+            THE EXCELLENCE COLLECTION • TEC-PURCHASES
+        </div>
+    </div>
+</nav>

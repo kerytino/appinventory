@@ -350,8 +350,9 @@ class User(db.Model):
     def get_permissions(self):
         raw_role = (self.role or '').strip().lower()
         ALL_PERMS = [
-            'dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:aprobar', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir',
-            'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'tec-wire', 'configuracion'
+            'dashboard', 'inventario',
+            'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes',
+            'radios', 'tec-radios', 'tec-wire', 'tec-purchases', 'tec-purchases:role:admin', 'configuracion'
         ]
         if raw_role == 'admin':
             return ALL_PERMS
@@ -364,9 +365,9 @@ class User(db.Model):
             pass
         # Defaults si no tiene permissions explícito
         if raw_role in ['tecnico', 'técnico']:
-            return ['dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'tec-wire']
+            return ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'radios', 'tec-radios', 'tec-wire', 'tec-purchases']
         # Viewer default
-        return ['dashboard', 'inventario', 'pedidos', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'pendientes', 'radios', 'tec-radios']
+        return ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'pendientes', 'radios', 'tec-radios', 'tec-purchases']
 
     def to_dict(self):
         raw_role = (self.role or '').strip()
@@ -1862,14 +1863,16 @@ def check_user_inventory_permission(module_name=None):
         return None
         
     perms = user.get_permissions()
-    inventory_modules = ['dashboard', 'inventario', 'pedidos', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'configuracion']
+    inventory_modules = ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'configuracion']
     has_any_inventory = any(p in perms for p in inventory_modules)
     
-    # Si el usuario solo tiene acceso a radios o wire y NO a inventario, redirigir al módulo autorizado
+    # Si el usuario solo tiene acceso a radios, wire o purchases y NO a inventario, redirigir al módulo autorizado
     if not has_any_inventory and ('tec-radios' in perms or 'radios' in perms):
         return redirect(url_for('radios_view'))
     if not has_any_inventory and 'tec-wire' in perms:
         return redirect('/wire/dashboard')
+    if not has_any_inventory and ('tec-purchases' in perms or 'pedidos' in perms or any(isinstance(p, str) and p.startswith('tec-purchases:') for p in perms)):
+        return redirect('/purchases/monthly')
         
     if module_name and module_name not in perms and not has_any_inventory:
         return redirect(url_for('radios_view'))
@@ -1941,10 +1944,8 @@ def herramientas():
 
 @app.route('/pedidos')
 def pedidos():
-    check_res = check_user_inventory_permission('pedidos')
-    if check_res:
-        return check_res
-    return render_template('pedidos.html')
+    # Redirección permanente hacia el módulo independiente TEC-PURCHASES
+    return redirect('/purchases/monthly')
 
 @app.route('/configuracion')
 def configuracion():
@@ -8651,6 +8652,10 @@ def restore_radios_backup():
 from wire import register_wire_module, register_wire_scheduler_jobs
 register_wire_module(app, db, User, Hotel, load_email_settings, send_email_alert)
 
+# --- INTEGRACIÓN NATIVA DEL MÓDULO TEC-PURCHASES ---
+from purchases import register_purchases_module, register_purchases_scheduler_jobs
+register_purchases_module(app, db, User, Hotel, Provider, log_activity)
+
 
 if __name__ == '__main__':
     # Habilitar debug solo si la variable FLASK_DEBUG es "True"
@@ -8670,6 +8675,7 @@ if __name__ == '__main__':
         replace_existing=True
     )
     register_wire_scheduler_jobs(scheduler)
+    register_purchases_scheduler_jobs(scheduler)
     scheduler.start()
     print(f"[SCHEDULER] Scheduler iniciado - revision cada {alert_interval_hours} hora(s).")
     

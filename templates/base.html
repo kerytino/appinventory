@@ -38,6 +38,9 @@
     {% if request.path.startswith('/wire') %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tec_wire.css') }}?v=1.0.0">
     {% endif %}
+    {% if request.path.startswith('/purchases') %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tec_purchases.css') }}?v=1.0.0">
+    {% endif %}
     
     {% block extra_css %}{% endblock %}
 </head>
@@ -65,7 +68,7 @@
             <span class="global-app-platform-title">THE EXCELLENCE COLLECTION</span>
         </div>
         <div class="global-app-tabs">
-            <a href="{{ url_for('dashboard') }}" class="global-app-tab {% if request.endpoint != 'radios_view' and request.endpoint != 'tec_radios_view' and not request.path.startswith('/wire') %}active{% endif %}" data-module="tec-inventory" id="app-tab-inventory">
+            <a href="{{ url_for('dashboard') }}" class="global-app-tab {% if request.endpoint != 'radios_view' and request.endpoint != 'tec_radios_view' and not request.path.startswith('/wire') and not request.path.startswith('/purchases') %}active{% endif %}" data-module="tec-inventory" id="app-tab-inventory">
                 <i class="fa-solid fa-boxes-stacked"></i> <span>TEC-INVENTORY</span>
             </a>
             <a href="{{ url_for('radios_view') }}" class="global-app-tab {% if request.endpoint == 'radios_view' or request.endpoint == 'tec_radios_view' %}active{% endif %}" data-module="tec-radios" id="app-tab-radios">
@@ -73,6 +76,9 @@
             </a>
             <a href="/wire/dashboard" class="global-app-tab {% if request.path.startswith('/wire') %}active{% endif %}" data-module="tec-wire" id="app-tab-wire" title="Gestión de instalaciones y reparaciones de cableado">
                 <i class="fa-solid fa-network-wired"></i> <span>TEC-WIRE</span>
+            </a>
+            <a href="/purchases/monthly" class="global-app-tab {% if request.path.startswith('/purchases') %}active{% endif %}" data-module="tec-purchases" id="app-tab-purchases" title="Gestión mensual de solicitudes y compras">
+                <i class="fa-solid fa-bag-shopping"></i> <span>TEC-PURCHASES</span>
             </a>
         </div>
     </div>
@@ -88,6 +94,8 @@
             {% include 'partials/sidebar_radios.html' %}
         {% elif request.path.startswith('/wire') %}
             {% include 'wire/partials/sidebar_wire.html' %}
+        {% elif request.path.startswith('/purchases') %}
+            {% include 'purchases/partials/sidebar_purchases.html' %}
         {% else %}
             {% include 'partials/sidebar.html' %}
         {% endif %}

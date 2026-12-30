@@ -403,39 +403,18 @@
                     <!-- COLUMNA DERECHA: Módulos Especializados (Pedidos y TEC-RADIOS) -->
                     <div style="display: flex; flex-direction: column; gap: 14px;">
                         
-                        <!-- Tarjeta Pedidos y Compras -->
-                        <div style="background: rgba(249, 115, 22, 0.04); border: 1px solid rgba(249, 115, 22, 0.28); border-radius: 12px; padding: 14px 16px;">
+                        <!-- Tarjeta Módulo TEC-PURCHASES -->
+                        <div style="background: rgba(37, 99, 235, 0.04); border: 1px solid rgba(37, 99, 235, 0.28); border-radius: 12px; padding: 14px 16px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; color: #c2410c;">
-                                    <input type="checkbox" name="user-module" value="pedidos" id="chk-user-module-pedidos" checked>
-                                    <span><i class="fa-solid fa-cart-shopping" style="color: #f97316; width: 16px;"></i> Módulo Pedidos y Compras</span>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; color: #1e40af;">
+                                    <input type="checkbox" name="user-module" value="tec-purchases" id="chk-user-module-purchases" checked>
+                                    <span><i class="fa-solid fa-bag-shopping" style="color: #2563eb; width: 16px;"></i> Módulo TEC-PURCHASES (Compras)</span>
                                 </label>
-                                <button type="button" class="btn-toggle-subperms" id="btn-toggle-order-subperms" style="background: #ffffff; border: 1px solid rgba(249, 115, 22, 0.35); border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #ea580c; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 600;">
-                                    <span>Sub-permisos</span> <i class="fa-solid fa-chevron-down" id="icon-order-subperms" style="font-size: 10px; transition: transform 0.2s;"></i>
-                                </button>
                             </div>
-                            
-                            <!-- Sub-permisos desplegables -->
-                            <div id="user-order-subperms-panel" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(249, 115, 22, 0.3); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12px;">
+                            <div id="user-purchases-role-panel" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(37, 99, 235, 0.3); font-size: 12px;">
                                 <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="user-subperm" value="pedidos:crear" checked>
-                                    <span><i class="fa-solid fa-plus" style="color: #10b981; width: 14px;"></i> Crear Solicitudes</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; background: rgba(239, 68, 68, 0.08); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(239, 68, 68, 0.25);">
-                                    <input type="checkbox" name="user-subperm" value="pedidos:aprobar">
-                                    <span><i class="fa-solid fa-signature" style="color: #ef4444; width: 14px;"></i> <strong>Aprobar / Rechazar</strong></span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="user-subperm" value="pedidos:cotizar" checked>
-                                    <span><i class="fa-solid fa-file-invoice-dollar" style="color: #3b82f6; width: 14px;"></i> Cotizaciones</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="user-subperm" value="pedidos:comprar" checked>
-                                    <span><i class="fa-solid fa-receipt" style="color: #8b5cf6; width: 14px;"></i> Órdenes de Compra (OC)</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="user-subperm" value="pedidos:recibir" checked>
-                                    <span><i class="fa-solid fa-truck-ramp-box" style="color: #f97316; width: 14px;"></i> Recepción de Artículos</span>
+                                    <input type="checkbox" name="user-subperm" value="tec-purchases:role:admin" id="chk-user-purchases-admin">
+                                    <span><i class="fa-solid fa-shield-halved" style="color: #16a34a; width: 14px;"></i> <strong>Administrador TEC-PURCHASES</strong> (Excel, envío a Compras, aprobaciones, recepciones y configuración)</span>
                                 </label>
                             </div>
                         </div>
@@ -599,39 +578,18 @@
                     <!-- COLUMNA DERECHA: Módulos Especializados (Pedidos y TEC-RADIOS) -->
                     <div style="display: flex; flex-direction: column; gap: 14px;">
                         
-                        <!-- Tarjeta Pedidos y Compras -->
-                        <div style="background: rgba(249, 115, 22, 0.04); border: 1px solid rgba(249, 115, 22, 0.28); border-radius: 12px; padding: 14px 16px;">
+                        <!-- Tarjeta Módulo TEC-PURCHASES (Edición) -->
+                        <div style="background: rgba(37, 99, 235, 0.04); border: 1px solid rgba(37, 99, 235, 0.28); border-radius: 12px; padding: 14px 16px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; color: #c2410c;">
-                                    <input type="checkbox" name="edit-user-module" value="pedidos" id="chk-edit-user-module-pedidos">
-                                    <span><i class="fa-solid fa-cart-shopping" style="color: #f97316; width: 16px;"></i> Módulo Pedidos y Compras</span>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; color: #1e40af;">
+                                    <input type="checkbox" name="edit-user-module" value="tec-purchases" id="chk-edit-user-module-purchases">
+                                    <span><i class="fa-solid fa-bag-shopping" style="color: #2563eb; width: 16px;"></i> Módulo TEC-PURCHASES (Compras)</span>
                                 </label>
-                                <button type="button" class="btn-toggle-subperms" id="btn-edit-toggle-order-subperms" style="background: #ffffff; border: 1px solid rgba(249, 115, 22, 0.35); border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #ea580c; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 600;">
-                                    <span>Sub-permisos</span> <i class="fa-solid fa-chevron-down" id="icon-edit-order-subperms" style="font-size: 10px; transition: transform 0.2s;"></i>
-                                </button>
                             </div>
-                            
-                            <!-- Sub-permisos desplegables -->
-                            <div id="edit-user-order-subperms-panel" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(249, 115, 22, 0.3); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12px;">
+                            <div id="edit-user-purchases-role-panel" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(37, 99, 235, 0.3); font-size: 12px;">
                                 <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="edit-user-subperm" value="pedidos:crear">
-                                    <span><i class="fa-solid fa-plus" style="color: #10b981; width: 14px;"></i> Crear Solicitudes</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; background: rgba(239, 68, 68, 0.08); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(239, 68, 68, 0.25);">
-                                    <input type="checkbox" name="edit-user-subperm" value="pedidos:aprobar">
-                                    <span><i class="fa-solid fa-signature" style="color: #ef4444; width: 14px;"></i> <strong>Aprobar / Rechazar</strong></span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="edit-user-subperm" value="pedidos:cotizar">
-                                    <span><i class="fa-solid fa-file-invoice-dollar" style="color: #3b82f6; width: 14px;"></i> Cotizaciones</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="edit-user-subperm" value="pedidos:comprar">
-                                    <span><i class="fa-solid fa-receipt" style="color: #8b5cf6; width: 14px;"></i> Órdenes de Compra (OC)</span>
-                                </label>
-                                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                    <input type="checkbox" name="edit-user-subperm" value="pedidos:recibir">
-                                    <span><i class="fa-solid fa-truck-ramp-box" style="color: #f97316; width: 14px;"></i> Recepción de Artículos</span>
+                                    <input type="checkbox" name="edit-user-subperm" value="tec-purchases:role:admin" id="chk-edit-user-purchases-admin">
+                                    <span><i class="fa-solid fa-shield-halved" style="color: #16a34a; width: 14px;"></i> <strong>Administrador TEC-PURCHASES</strong> (Excel, envío a Compras, aprobaciones, recepciones y configuración)</span>
                                 </label>
                             </div>
                         </div>

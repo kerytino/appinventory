@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isAdmin = currentUser.role === 'Admin' || perms.includes('all');
 
         // Módulos estándar de TEC-INVENTORY
-        const INVENTORY_MODULES = ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'configuracion', 'pedidos'];
+        const INVENTORY_MODULES = ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'configuracion'];
         const hasInventoryAccess = isAdmin || INVENTORY_MODULES.some(m => perms.includes(m));
 
         // Visibilidad de la pestaña TEC-INVENTORY en el header superior
@@ -54,6 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
             wireTab.style.display = hasWireAccess ? 'inline-flex' : 'none';
         }
 
+        // Visibilidad de la pestaña TEC-PURCHASES en el header superior
+        const purchasesTab = document.getElementById('app-tab-purchases');
+        const hasPurchasesAccess = isAdmin || perms.includes('tec-purchases') || perms.includes('pedidos') || perms.some(p => typeof p === 'string' && (p.startsWith('tec-purchases:') || p.startsWith('pedidos:')));
+        if (purchasesTab) {
+            purchasesTab.style.display = hasPurchasesAccess ? 'inline-flex' : 'none';
+        }
+
         // Ocultar/mostrar ítems del sidebar de inventario por data-module
         document.querySelectorAll('#sidebar [data-module]').forEach(el => {
             const mod = el.getAttribute('data-module');
@@ -68,11 +75,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Redirigir si no tiene permisos de inventario y está en una ruta de inventario
         const isRadiosRoute = window.location.pathname === '/radios' || window.location.pathname === '/tec-radios';
         const isWireRoute = window.location.pathname.startsWith('/wire');
-        if (!hasInventoryAccess && !isRadiosRoute && !isWireRoute) {
+        const isPurchasesRoute = window.location.pathname.startsWith('/purchases');
+        if (!hasInventoryAccess && !isRadiosRoute && !isWireRoute && !isPurchasesRoute) {
             if (perms.includes('tec-radios') || perms.includes('radios')) {
                 window.location.href = '/radios';
             } else if (perms.includes('tec-wire') || perms.some(p => typeof p === 'string' && p.startsWith('tec-wire:'))) {
                 window.location.href = '/wire/dashboard';
+            } else if (hasPurchasesAccess) {
+                window.location.href = '/purchases/monthly';
             }
         }
     };
@@ -5784,7 +5794,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const ALL_AVAILABLE_MODULES = [
         { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie', color: '#6366f1' },
         { id: 'inventario', label: 'Inventario', icon: 'fa-boxes-stacked', color: '#10b981' },
-        { id: 'pedidos', label: 'Pedidos y Compras', icon: 'fa-cart-shopping', color: '#f97316' },
         { id: 'decomiso', label: 'Decomiso', icon: 'fa-dumpster-fire', color: '#ef4444' },
         { id: 'reparaciones', label: 'Reparaciones', icon: 'fa-screwdriver-wrench', color: '#f59e0b' },
         { id: 'prestamos', label: 'Préstamos', icon: 'fa-handshake', color: '#3b82f6' },
@@ -5792,16 +5801,18 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'despacho', label: 'Despacho', icon: 'fa-truck-ramp-box', color: '#06b6d4' },
         { id: 'pendientes', label: 'Pendientes', icon: 'fa-list-check', color: '#ec4899' },
         { id: 'configuracion', label: 'Configuración', icon: 'fa-gear', color: '#64748b' },
-        { id: 'tec-radios', label: 'TEC-RADIOS', icon: 'fa-walkie-talkie', color: '#2563eb' }
+        { id: 'tec-radios', label: 'TEC-RADIOS', icon: 'fa-walkie-talkie', color: '#2563eb' },
+        { id: 'tec-wire', label: 'TEC-WIRE', icon: 'fa-network-wired', color: '#C89B87' },
+        { id: 'tec-purchases', label: 'TEC-PURCHASES', icon: 'fa-bag-shopping', color: '#2563eb' }
     ];
 
     function getRoleDefaultModules(role) {
         if (role === 'Admin') {
-            return [...ALL_AVAILABLE_MODULES.map(m => m.id), 'pedidos:crear', 'pedidos:aprobar', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir'];
+            return [...ALL_AVAILABLE_MODULES.map(m => m.id), 'tec-purchases:role:admin'];
         } else if (role === 'Tecnico') {
-            return ['dashboard', 'inventario', 'pedidos', 'pedidos:crear', 'pedidos:cotizar', 'pedidos:comprar', 'pedidos:recibir', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes'];
+            return ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'despacho', 'pendientes', 'tec-purchases'];
         } else if (role === 'Viewer') {
-            return ['dashboard', 'inventario', 'pedidos', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'pendientes'];
+            return ['dashboard', 'inventario', 'decomiso', 'reparaciones', 'prestamos', 'herramientas', 'pendientes', 'tec-purchases'];
         } else if (role === 'Personalizado') {
             return [];
         }
@@ -6463,6 +6474,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const SUBPERM_LABELS = {
+        'tec-purchases:role:admin': 'TEC-PURCHASES (Admin)',
+        'tec-purchases:role:standard': 'TEC-PURCHASES (Estándar)',
         'pedidos:crear': 'Pedidos (Crear)',
         'pedidos:aprobar': 'Pedidos (Aprobar)',
         'pedidos:cotizar': 'Pedidos (Cotizar)',
